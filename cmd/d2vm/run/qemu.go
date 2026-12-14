@@ -48,6 +48,8 @@ func init() {
 		defaultArch = "aarch64"
 	case "amd64":
 		defaultArch = "x86_64"
+	case "riscv64":
+		defaultArch = "riscv64"
 	case "s390x":
 		defaultArch = "s390x"
 	}
@@ -68,11 +70,11 @@ func init() {
 
 	// VM configuration
 	flags.StringVar(&accel, "accel", defaultAccel, "Choose acceleration mode. Use 'tcg' to disable it.")
-	flags.StringVar(&arch, "arch", defaultArch, "Type of architecture to use, e.g. x86_64, aarch64, s390x")
+	flags.StringVar(&arch, "arch", defaultArch, "Type of architecture to use, e.g. x86_64, aarch64, riscv64, s390x")
 	flags.UintVar(&cpus, "cpus", 1, "Number of CPUs")
 	flags.UintVar(&mem, "mem", 1024, "Amount of memory in MB")
 
-	flags.StringVar(&bios, "bios", "", "Path to the optional bios binary")
+	flags.StringVar(&bios, "bios", "", "Path to the optional bios binary, or to the UEFI pflash image on riscv64")
 
 	// Backend configuration
 	flags.StringVar(&qemuCmd, "qemu", "", "Path to the qemu binary (otherwise look in $PATH)")
